@@ -9,7 +9,7 @@ The exact user workflows and API contract will be agreed before feature work beg
 - Angular standalone components with client-side rendering. SSR is out of scope.
 - Nx integrated monorepo with a small Angular application and a local mock API.
 - TypeScript, RxJS, and signals, with NgRx reserved for state that benefits from a shared feature store.
-- Tailwind CSS for styling.
+- Tailwind CSS with DaisyUI for styling.
 - A Postman collection will live in the `postman/` directory once the API contract is agreed.
 - Stripe is a possible final-stage demonstration and will remain separate from the initial application scope.
 
