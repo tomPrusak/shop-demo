@@ -4,16 +4,22 @@
   "projectType": "application",
   "prefix": "app",
   "sourceRoot": "apps/shop/src",
-  "tags": ["scope:shop"],
+  "tags": [
+    "scope:shop"
+  ],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/shop",
         "browser": "apps/shop/src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": [
+          "zone.js"
+        ],
         "tsConfig": "apps/shop/tsconfig.app.json",
         "assets": [
           {
@@ -21,12 +27,9 @@
             "input": "apps/shop/public"
           }
         ],
-        "styles": ["apps/shop/src/styles.css"],
-        "server": "apps/shop/src/main.server.ts",
-        "ssr": {
-          "entry": "apps/shop/src/server.ts"
-        },
-        "outputMode": "server"
+        "styles": [
+          "apps/shop/src/styles.css"
+        ]
       },
       "configurations": {
         "production": {
@@ -52,7 +55,9 @@
       }
     },
     "serve": {
-      "dependsOn": ["api:serve"],
+      "dependsOn": [
+        "api:serve"
+      ],
       "continuous": true,
       "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
@@ -83,7 +88,9 @@
       "readyWhen": {
         "signal": true
       },
-      "dependsOn": ["build"],
+      "dependsOn": [
+        "build"
+      ],
       "options": {
         "buildTarget": "shop:build",
         "port": 4200,
