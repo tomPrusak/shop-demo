@@ -31,3 +31,8 @@ Requirements: Node.js 24.15 or newer in the Node 24 line, and npm.
 The shop target starts the local API as a dependency and proxies API requests for local development. To start the API separately, run `npx nx serve api`.
 
 Use `npx nx graph` to explore the workspace project graph.
+
+## Project documents
+
+- [Project brief](docs/project-brief.md)
+- [Architecture overview](docs/architecture-overview.md)

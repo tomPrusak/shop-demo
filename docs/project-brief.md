@@ -10,9 +10,9 @@ The repository and all project-facing materials are written in English. Project 
 
 A reviewer should be able to understand the product goal, run the application locally, follow the main data flow, and see why the architecture fits the scope. The project should show sound decisions rather than a large feature count.
 
-## Proposed initial scope
+## Initial MVP scope
 
-This is a proposal to refine before implementing domain features:
+Working MVP scope for planning; refine details during backlog review:
 
 1. Browse a small product catalogue with search or category filtering.
 2. Open a product detail view and add items to a cart.
@@ -44,6 +44,6 @@ Signals are the default for component-local state and derived view values. NgRx 
 - Add focused tests after the behavior and boundaries are defined; use readable BDD scenarios for the key user journeys.
 - Keep the README, Jira backlog, architecture map, API contract, Postman collection, and commit history aligned.
 
-## Open scope decision
+## Planning assumption
 
-Confirm or revise the proposed workflows before implementation. In particular, decide whether the order-review dashboard is part of the first milestone or a later extension.
+The order-review dashboard is included in the initial MVP. This keeps the demo focused while showing the lifecycle of a created order.
