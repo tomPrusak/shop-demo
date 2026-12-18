@@ -1,11 +1,11 @@
-import { ProductsService } from './products.service';
+import { ApiProductsService } from './api-products.service';
 import { ProductFilter } from '@org/models';
 
-describe('ProductsService', () => {
-  let service: ProductsService;
+describe('ApiProductsService', () => {
+  let service: ApiProductsService;
 
   beforeEach(() => {
-    service = new ProductsService();
+    service = new ApiProductsService();
   });
 
   it('should create', () => {

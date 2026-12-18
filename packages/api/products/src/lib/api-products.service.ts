@@ -1,8 +1,10 @@
 import { Product, ProductFilter, PaginatedResponse } from '@org/models';
-
-export class ProductsService {
+import { Observable, delay, of, throwError } from 'rxjs';
+function tokenize(value: string): string[] {
+  return value.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+export class ApiProductsService {
   private products: Product[] = this.generateMockProducts();
-
   private generateMockProducts(): Product[] {
     const categories = [
       'Electronics',
@@ -63,13 +65,17 @@ export class ProductsService {
       }
 
       if (filter.searchTerm) {
-        const searchLower = filter.searchTerm.toLowerCase();
-        filteredProducts = filteredProducts.filter(
-          (p) =>
-            p.name.toLowerCase().includes(searchLower) ||
-            p.description.toLowerCase().includes(searchLower) ||
-            p.category.toLowerCase().includes(searchLower),
-        );
+        const searchTerms = tokenize(filter.searchTerm);
+
+        filteredProducts = filteredProducts.filter((product) => {
+          const productWords = new Set(
+            tokenize(
+              `${product.name} ${product.description} ${product.category}`,
+            ),
+          );
+
+          return searchTerms.every((term) => productWords.has(term));
+        });
       }
     }
 
@@ -86,6 +92,13 @@ export class ProductsService {
       pageSize,
       totalPages,
     };
+  }
+  getProducts(
+    filter?: ProductFilter,
+    page = 1,
+    pageSize = 12,
+  ): Observable<PaginatedResponse<Product>> {
+    return of(this.getAllProducts(filter, page, pageSize)).pipe(delay(400));
   }
 
   getProductById(id: string): Product | null {

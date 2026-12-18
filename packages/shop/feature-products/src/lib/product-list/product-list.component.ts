@@ -32,7 +32,6 @@ import {
         <h1>Our Products</h1>
         <p>Explore our wide selection of high-quality products</p>
       </header>
-
       <div class="filters-section">
         <div class="search-box">
           <input
@@ -278,6 +277,8 @@ export class ProductListComponent implements OnInit {
       error: (err) => console.error('Error loading categories:', err),
     });
   }
+
+
 
   loadProducts() {
     this.loading.set(true);

@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, map, catchError, of } from 'rxjs';
+import { Observable, map, catchError, of, throwError } from 'rxjs';
 import {
   Product,
   ApiResponse,
@@ -70,13 +70,7 @@ export class ProductsService {
             error.message || 'An error occurred while loading products',
           );
           console.error('Error loading products:', error);
-          return of({
-            items: [],
-            total: 0,
-            page: 1,
-            pageSize: 12,
-            totalPages: 0,
-          });
+          return throwError(() => error);
         }),
       );
   }

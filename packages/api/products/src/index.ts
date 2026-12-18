@@ -1,1 +1,1 @@
-export * from './lib/products.service';
+export * from './lib/api-products.service';

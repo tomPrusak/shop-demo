@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 // @nx-target-name: serve
 import express from 'express';
-import { ProductsService } from '@org/api/products';
+import { ApiProductsService } from '@org/api/products';
 import {
   ApiResponse,
   Product,
@@ -13,7 +13,7 @@ const host = process.env.HOST ?? 'localhost';
 const port = process.env.PORT ? Number(process.env.PORT) : 3333;
 
 const app = express();
-const productsService = new ProductsService();
+const productsService = new ApiProductsService();
 
 // Middleware
 app.use(express.json());
